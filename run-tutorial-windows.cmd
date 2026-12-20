@@ -1,13 +1,13 @@
 @echo off
 rem Runs the whole P2SH tutorial (steps 6-11) in one go.
-rem   run-tutorial-windows.cmd [testnet|simnet]     (default: testnet)
+rem   run-tutorial-windows.cmd [testnet|mainnet|simnet]     (default: testnet)
 rem Results go to the "output" folder; your test private key goes to "keys".
 setlocal
 cd /d "%~dp0"
 set NET=%1
 if "%NET%"=="" set NET=testnet
-if not "%NET%"=="testnet" if not "%NET%"=="simnet" (
-  echo This tutorial uses testnet or simnet only.
+if not "%NET%"=="testnet" if not "%NET%"=="mainnet" if not "%NET%"=="simnet" (
+  echo Unknown network: %NET% ^(use testnet, mainnet or simnet^)
   exit /b 1
 )
 

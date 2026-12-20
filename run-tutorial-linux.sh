@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Runs the whole P2SH tutorial (steps 6-11) in one go.
-#   ./run-tutorial-linux.sh [testnet|simnet]     (default: testnet)
+#   ./run-tutorial-linux.sh [testnet|mainnet|simnet]     (default: testnet)
 # Results go to the "output" folder; your test private key goes to "keys".
 set -euo pipefail
 cd "$(dirname "$0")"
 NET="${1:-testnet}"
-case "$NET" in testnet|simnet) ;; *) echo "This tutorial uses testnet or simnet only."; exit 1 ;; esac
+case "$NET" in testnet|mainnet|simnet) ;; *) echo "Unknown network: $NET (use testnet, mainnet or simnet)"; exit 1 ;; esac
 
 # source <folder> <official repository> <branch or tag>
 # Uses the folder if it is here; else links the copy next to this tutorial

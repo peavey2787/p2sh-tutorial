@@ -7,7 +7,7 @@ Read [P2SH-TUTORIAL.md](P2SH-TUTORIAL.md) and follow it step by step, or run eve
 | Windows (PowerShell) | `.\run-tutorial-windows.cmd` |
 | Linux | `./run-tutorial-linux.sh` |
 
-The default network is testnet; add `simnet` after the command for simnet. The scripts accept testnet and simnet only.
+The default network is testnet; add `mainnet` or `simnet` after the command for those networks.
 
 **Scope:** P2SH addresses and simple spending conditions (who may spend). It does not implement a covenant, which would also restrict where the funds may go.
 
@@ -46,4 +46,4 @@ The first run creates a fresh key pair just for you in `keys/private-key.txt`. K
 | `tutorial-tools/src/bin/script-builder-demo.rs` | Layer 1 (by hand) and Layer 2 (ScriptBuilder) |
 | `contracts/*.sil` | the SilverScript contracts |
 
-Experimental, for learning on testnet. Not audited.
+Not audited. Try the full flow on testnet with a small amount before trusting an address with real funds.

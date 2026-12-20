@@ -7,7 +7,7 @@
 //!   `<constructor-args-file>`, in the format silverc's `--constructor-args` expects.
 //!
 //! An existing private-key file is never overwritten: it may guard funds.
-//! For learning on testnet only.
+//! If the key will guard real funds, store the private-key file like a wallet seed.
 
 use secp256k1::{Keypair, Secp256k1};
 use tutorial_tools::to_hex;

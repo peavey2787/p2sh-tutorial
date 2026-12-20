@@ -283,7 +283,7 @@ From here on you can use either:
   | Windows | `.\run-tutorial-windows.cmd` |
   | Linux | `./run-tutorial-linux.sh` |
 
-The scripts run exactly the commands shown in this guide, on testnet (add `simnet` after the command for simnet), and save the results in the `output` folder. If a manual step goes wrong, run the script and compare your results with its results. The commands below assume you are in the p2sh-tutorial folder.
+The scripts run exactly the commands shown in this guide, on testnet by default (add `mainnet` or `simnet` after the command for those networks), and save the results in the `output` folder. If a manual step goes wrong, run the script and compare your results with its results. The commands below assume you are in the p2sh-tutorial folder.
 
 ### Our folder
 
@@ -384,7 +384,7 @@ HelloLock: kaspatest:pza3tusaj095hsytt6swn0hdn6ltt956xrymzehayvtc90j3jaazsk6kxll
 
 With the same contract and the same number 7, you get the same address, on any computer. That is the point: the address is a commitment to the exact script bytes. Change 7 to 8 in `hello-lock-args.json`, compile again and generate again, and the address changes completely.
 
-For simnet, use `simnet` instead of `testnet`. The helper also accepts `mainnet`, but this tutorial stays on testnet and simnet: nothing here is meant to hold real funds.
+For mainnet, use `mainnet` instead of `testnet`; for simnet, `simnet`. The same script gives a different address on each network, because the prefix is part of the address.
 
 **Important:** Generating an address does not deploy a contract or create a UTXO. It only derives an address from the script. Funds must actually be sent to that address before there is anything to spend.
 
@@ -423,7 +423,7 @@ It prints your new public key and writes two files:
   ]
   ```
 
-The key is a Schnorr key on the secp256k1 curve, the kind Kaspa's `checkSig` verifies. Its 32-byte public key is the "x-only" form. This generator is for learning on testnet. For real funds, use keys from a proper wallet.
+The key is a Schnorr key on the secp256k1 curve, the kind Kaspa's `checkSig` verifies. Its 32-byte public key is the "x-only" form. The generator uses your operating system's secure random number generator. If the key will guard real funds on mainnet, store `keys/private-key.txt` as carefully as any wallet seed, and keep an offline backup.
 
 ### The contract
 
@@ -555,7 +555,7 @@ For this single-key contract, you need:
 - **The exact redeem script:** The original compiled bytecode used to generate the address (the `.hex` backup above).
 - **The private key:** The key corresponding to the public key embedded in the contract (`keys/private-key.txt`).
 - **The P2SH address:** So you know where the funds were sent.
-- **The network:** Testnet or simnet in this tutorial (mainnet in real use).
+- **The network:** Testnet, simnet, or mainnet.
 - **The contract information:** The source, constructor arguments, and entry-point definitions are strongly recommended.
 
 The private key is the most sensitive item. Anyone who obtains it can potentially authorize spending from this contract.

@@ -1,4 +1,4 @@
-//! script-builder-demo <public-key-hex | constructor-args-file> <testnet|simnet>
+//! script-builder-demo <public-key-hex | constructor-args-file> <testnet|mainnet|simnet>
 //!
 //! Step 11: a redeem script built WITHOUT SilverScript, in two ways.
 //!   Layer 1 (opcodes by hand): we write the bytes ourselves:
@@ -19,7 +19,7 @@ use tutorial_tools::{from_hex, public_key_from_args, to_hex};
 fn main() -> Result<(), String> {
     let args: Vec<String> = std::env::args().collect();
     if args.len() != 3 {
-        return Err("usage: script-builder-demo <public-key-hex | constructor-args-file> <testnet|simnet>".into());
+        return Err("usage: script-builder-demo <public-key-hex | constructor-args-file> <testnet|mainnet|simnet>".into());
     }
     let (arg, prefix) = (&args[1], network(&args[2])?);
     let key = if std::path::Path::new(arg).exists() { public_key_from_args(arg)? } else { from_hex(arg)? };
@@ -51,7 +51,8 @@ fn main() -> Result<(), String> {
 fn network(name: &str) -> Result<Prefix, String> {
     match name {
         "testnet" => Ok(Prefix::Testnet),
+        "mainnet" => Ok(Prefix::Mainnet),
         "simnet" => Ok(Prefix::Simnet),
-        other => Err(format!("unsupported network: {other} (this tutorial uses testnet or simnet only)")),
+        other => Err(format!("unsupported network: {other} (use testnet, mainnet or simnet)")),
     }
 }
