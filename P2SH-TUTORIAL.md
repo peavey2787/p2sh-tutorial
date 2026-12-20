@@ -316,8 +316,6 @@ If you work by hand, clone them as shown in step 2 first.
 
 The run scripts check this. A folder that is a git checkout at a different tag, or a downloaded copy with no git history, still works, but the script prints a warning that its version is not the tested one. Your results may then differ from the ones shown here; download the tagged release if you want an exact match.
 
-> **Before zipping or sharing this folder,** delete the `rusty-kaspa-master` and `silverscript-master` links, and the `keys` and `output` folders. A zip tool follows the links and would pack both full source trees, several gigabytes. Deleting a link does not delete the folder it points to.
-
 ### Our first contract: HelloLock
 
 To learn the mechanics, we start with the simplest possible contract. Open `contracts/hello-lock.sil`:
@@ -734,7 +732,7 @@ Here is a practical checklist.
 - Transaction IDs and output indexes for funded UTXOs.
 - Spending instructions and a tested recovery procedure.
 
-Never store private keys in publicly accessible repositories or shared archives. This folder's `.gitignore` keeps `keys/` out of git, but it does not protect a zip file: delete `keys/` before you share the folder.
+Never store private keys in publicly accessible repositories or shared archives. This folder's `.gitignore` keeps `keys/` out of git.
 
 The compiled bytecode, source code, and public contract information can generally be retained separately from the private key.
 

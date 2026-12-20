@@ -32,10 +32,6 @@ In the `output` folder:
 
 The first run creates a fresh key pair just for you in `keys/private-key.txt`. Keep it secret. Running again reuses it, so your single-key address stays the same.
 
-## Before sharing this folder
-
-Delete `keys/`, `output/` and the two source links (`rusty-kaspa-master`, `silverscript-master`). Zip tools follow the links and would pack several gigabytes. Deleting a link does not delete the folder it points to.
-
 ## Validation
 
 `run-all-windows.cmd` and `run-all-linux.sh` run the whole tutorial, then lint both Rust crates with every warning treated as an error.
