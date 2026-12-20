@@ -1,0 +1,10 @@
+pragma silverscript ^0.1.0;
+
+// A practice lock for learning only. Anyone who learns the number can spend,
+// and the number is visible to everyone once the script is revealed.
+// Never send real funds to this address.
+contract HelloLock(int secretNumber) {
+    entry unlock(int guess) {
+        require(guess == secretNumber);
+    }
+}

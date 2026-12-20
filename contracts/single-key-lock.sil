@@ -1,0 +1,8 @@
+pragma silverscript ^0.1.0;
+
+// Funds can only be spent with a valid signature from the one whitelisted key.
+contract SingleKeyLock(pubkey owner) {
+    entry unlock(sig ownerSig) {
+        require(checkSig(ownerSig, owner));
+    }
+}

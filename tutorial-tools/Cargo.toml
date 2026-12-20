@@ -1,0 +1,16 @@
+[package]
+name = "tutorial-tools"
+version = "0.1.0"
+edition = "2021"
+
+# Helpers for the P2SH tutorial:
+#   keygen              creates a test key pair and the contract's constructor-argument file
+#   export-redeem       copies a compiled contract's redeem script into a separate hex backup file
+#   script-builder-demo builds a redeem script without SilverScript (step 11): by hand and with ScriptBuilder
+
+[dependencies]
+kaspa-addresses = { path = "../rusty-kaspa-master/crypto/addresses" }
+kaspa-txscript = { path = "../rusty-kaspa-master/crypto/txscript" }
+secp256k1 = { version = "0.29", features = ["rand-std"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
