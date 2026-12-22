@@ -267,8 +267,6 @@ This program performs four operations:
 
 One important implementation detail: this example uses the API shape from rusty-kaspa 2.1.0. When adapting it to another rusty-kaspa revision, verify the exact types accepted by the P2SH and address helpers.
 
-> **Correction to the code above:** an earlier version of this program passed the whole P2SH locking script (35 bytes) to `Address::new`, but a ScriptHash address must contain only the 32-byte script hash, so it produced a wrong address. The program now uses `extract_script_pub_key_address` from kaspa-txscript, the same function the Kaspa node uses to turn a locking script into an address. It finds the hash inside the locking script and encodes it with the right prefix and version. The finished program is also in this folder at `p2sh-addr/src/main.rs`.
-
 ## 6. Build and generate your first P2SH address
 
 ### Two ways to follow along
